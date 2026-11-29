@@ -37,6 +37,9 @@ export interface CompanyDetail {
   hasAccess: boolean;
   lastLoginAt: string | null;
   studentsCount: number;
+  /** Staff encargado/asesor de la empresa (instructor). */
+  createdByStaffId: string | null;
+  createdByStaffName: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -49,6 +52,8 @@ export interface CompanyAccessInput {
 
 export interface CreateCompanyInput {
   name: string;
+  /** Instructor encargado de la empresa. */
+  createdByStaffId: string;
   accessEmail?: string | null;
   password?: string | null;
   sendAccessEmail?: boolean;
@@ -90,6 +95,7 @@ export interface UpdateCompanyInput {
   employerRepresentative?: string | null;
   workersRepresentative?: string | null;
   workersCount?: number | null;
+  createdByStaffId?: string | null;
 }
 
 export interface CompaniesListResponse {
