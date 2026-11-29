@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, useRef } from "react";
+import { isElevatedStaffRole } from "@/core/domain/auth/types";
 import type { CompanyListItem } from "@/core/domain/companies/types";
 import { authStorage } from "@/infrastructure/auth/auth-storage";
 import {
@@ -9,6 +10,7 @@ import {
   listCompanies,
 } from "@/infrastructure/http/companies-api";
 import { showError, showSuccess } from "@/shared/lib/alerts";
+import { useAuth } from "@/presentation/providers/auth-provider";
 import { AdminPageHeader } from "@/presentation/components/admin/admin-page-header";
 import { AdminPagination } from "@/presentation/components/admin/admin-pagination";
 import { CompaniesTable } from "@/presentation/components/admin/companies/companies-table";
@@ -17,6 +19,8 @@ import { CreateCompanyForm } from "@/presentation/components/admin/companies/cre
 const PAGE_SIZE = 10;
 
 export function CompaniesPageContent() {
+  const { user } = useAuth();
+  const canCreateCompany = isElevatedStaffRole(user?.role);
   const [companies, setCompanies] = useState<CompanyListItem[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -73,7 +77,7 @@ export function CompaniesPageContent() {
         title="Empresas"
         description="Registra la información de empresas para vincularla con estudiantes y constancias DC3."
         action={
-          !showCreate ? (
+          canCreateCompany && !showCreate ? (
             <button
               type="button"
               onClick={() => setShowCreate(true)}
@@ -85,11 +89,11 @@ export function CompaniesPageContent() {
         }
       />
 
-      {showCreate && (
+      {canCreateCompany && showCreate && (
         <div className="mb-6 rounded-2xl border border-brand-line bg-white p-6">
           <h2 className="font-display text-lg font-bold text-brand-gray">Nueva empresa</h2>
           <p className="mt-1 text-sm text-brand-muted">
-            Completa los datos del empleador según el expediente STPS.
+            Completa los datos del empleador y asigna el instructor encargado.
           </p>
           <div className="mt-6">
             <CreateCompanyForm

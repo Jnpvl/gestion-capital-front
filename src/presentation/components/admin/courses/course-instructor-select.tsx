@@ -130,7 +130,13 @@ export function CourseInstructorSelect({
             <option value={UNASSIGNED_INSTRUCTOR_FILTER}>Sin asignar</option>
           </>
         ) : (
-          <option value="">{isLoading ? "Cargando instructores..." : "Sin asignar"}</option>
+          <option value="" disabled={required}>
+            {isLoading
+              ? "Cargando instructores..."
+              : required
+                ? "Selecciona un instructor"
+                : "Sin asignar"}
+          </option>
         )}
         {options.map((instructor) => (
           <option key={instructor.id} value={instructor.id}>

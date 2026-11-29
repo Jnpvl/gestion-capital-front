@@ -5,6 +5,7 @@ import type { CreateCompanyInput } from "@/core/domain/companies/types";
 import { CompaniesApiError } from "@/infrastructure/http/companies-api";
 import { showError } from "@/shared/lib/alerts";
 import { generatePassword, PasswordField } from "@/presentation/components/ui/password-field";
+import { CourseInstructorSelect } from "@/presentation/components/admin/courses/course-instructor-select";
 import {
   CompanyProfileFields,
   type CompanyProfileFormValues,
@@ -38,12 +39,14 @@ const initialValues: CompanyProfileFormValues = {
 
 export function CreateCompanyForm({ onSubmit, onCancel }: CreateCompanyFormProps) {
   const [values, setValues] = useState<CompanyProfileFormValues>(initialValues);
+  const [createdByStaffId, setCreatedByStaffId] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [withAccess, setWithAccess] = useState(false);
   const [accessEmail, setAccessEmail] = useState("");
   const [password, setPassword] = useState(generatePassword());
   const [sendAccessEmail, setSendAccessEmail] = useState(false);
   const [accessErrors, setAccessErrors] = useState<Record<string, string>>({});
+  const [instructorError, setInstructorError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<
     Partial<Record<keyof CompanyProfileFormValues, string>>
   >({});
@@ -61,10 +64,18 @@ export function CreateCompanyForm({ onSubmit, onCancel }: CreateCompanyFormProps
     setIsSubmitting(true);
     setFieldErrors({});
     setAccessErrors({});
+    setInstructorError("");
+
+    if (!createdByStaffId) {
+      setInstructorError("Selecciona un instructor encargado");
+      setIsSubmitting(false);
+      return;
+    }
 
     try {
       await onSubmit({
         name: values.name.trim(),
+        createdByStaffId,
         rfc: values.rfc.trim() || null,
         employerRepresentative: values.employerRepresentative.trim() || null,
         workersRepresentative: values.workersRepresentative.trim() || null,
@@ -93,6 +104,8 @@ export function CreateCompanyForm({ onSubmit, onCancel }: CreateCompanyFormProps
           if (f.field in values) next[f.field as keyof CompanyProfileFormValues] = f.message;
         }
         setFieldErrors(next);
+        const instructorField = err.fields.find((f) => f.field === "createdByStaffId");
+        if (instructorField) setInstructorError(instructorField.message);
         setAccessErrors(
           Object.fromEntries(
             err.fields
@@ -110,6 +123,24 @@ export function CreateCompanyForm({ onSubmit, onCancel }: CreateCompanyFormProps
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <CompanyProfileFields values={values} onChange={updateField} errors={fieldErrors} />
+
+      <div className="rounded-xl border border-brand-line p-4">
+        <CourseInstructorSelect
+          id="company-instructor"
+          value={createdByStaffId}
+          onChange={(id) => {
+            setCreatedByStaffId(id);
+            setInstructorError("");
+          }}
+          required
+          label="Instructor encargado"
+          hint="Obligatorio. Este instructor podrá ver y operar la empresa; su logo aparece en los reportes."
+          variant="assign"
+        />
+        {instructorError && (
+          <p className="mt-1 text-xs font-medium text-red-700">{instructorError}</p>
+        )}
+      </div>
 
       <div className="rounded-xl border border-brand-line p-4">
         <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-brand-gray">

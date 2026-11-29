@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { isElevatedStaffRole } from "@/core/domain/auth/types";
 import type { CompanyDetail } from "@/core/domain/companies/types";
 import { authStorage } from "@/infrastructure/auth/auth-storage";
 import {
@@ -10,6 +11,7 @@ import {
   getCompany,
 } from "@/infrastructure/http/companies-api";
 import { showError } from "@/shared/lib/alerts";
+import { useAuth } from "@/presentation/providers/auth-provider";
 import { CompanyEditForm } from "@/presentation/components/admin/companies/company-edit-form";
 import { CompanyAccessSection } from "@/presentation/components/admin/companies/company-access-section";
 import { CompanyCoursesTab } from "@/presentation/components/admin/companies/company-courses-tab";
@@ -34,6 +36,8 @@ interface CompanyDetailContentProps {
 }
 
 export function CompanyDetailContent({ companyId }: CompanyDetailContentProps) {
+  const { user } = useAuth();
+  const canManageCompanyAccess = isElevatedStaffRole(user?.role);
   const [company, setCompany] = useState<CompanyDetail | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const loadVersion = useRef(0);
@@ -195,7 +199,9 @@ export function CompanyDetailContent({ companyId }: CompanyDetailContentProps) {
           <div className="rounded-2xl border border-brand-line bg-white p-4 sm:p-6">
             <CompanyEditForm key={company.id} company={company} onUpdated={setCompany} />
           </div>
-          <CompanyAccessSection company={company} onUpdated={setCompany} />
+          {canManageCompanyAccess && (
+            <CompanyAccessSection company={company} onUpdated={setCompany} />
+          )}
         </div>
       )}
     </div>
