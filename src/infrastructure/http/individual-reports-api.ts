@@ -26,3 +26,17 @@ export async function downloadIndividualReport(input: {
   document.body.appendChild(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+export async function getGeneralReportPreview(input: { companyId: string; year: number; portal: boolean }) {
+  const token = input.portal ? companyAuthStorage.getToken() : authStorage.getToken();
+  if (!token) throw new Error("No hay sesión activa");
+  const base = input.portal ? "/api/company/reports/general/preview" : `/api/admin/companies/${encodeURIComponent(input.companyId)}/reports/general/preview`;
+  const response = await (input.portal ? companyFetch : staffFetch)(`${env.apiUrl}${base}?year=${encodeURIComponent(input.year)}`, {
+    headers: { Authorization: `Bearer ${token}` }, cache: "no-store",
+  });
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    throw new Error(body?.error?.message ?? "No se pudo abrir la vista previa del reporte general");
+  }
+  return response.blob();
+}
