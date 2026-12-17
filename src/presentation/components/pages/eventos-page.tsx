@@ -1,3 +1,4 @@
+import { LandingReveal, LandingStagger } from "@/presentation/components/home/landing-reveal";
 import { ButtonLink } from "@/presentation/components/ui/button-link";
 import { PageCta } from "@/presentation/components/pages/page-cta";
 import { PageHero } from "@/presentation/components/pages/page-hero";
@@ -19,20 +20,22 @@ export function EventosPageView({ events }: EventosPageViewProps) {
 
       <PageSection variant="light">
         {events.length === 0 ? (
-          <p className="text-center text-sm text-brand-muted">
-            Pronto publicaremos nuevos eventos y capacitaciones.
-          </p>
+          <LandingReveal>
+            <p className="text-center text-sm text-brand-muted">
+              Pronto publicaremos nuevos eventos y capacitaciones.
+            </p>
+          </LandingReveal>
         ) : (
-          <div className="grid gap-6 lg:grid-cols-3">
+          <LandingStagger className="grid gap-6 lg:grid-cols-3" stepMs={90} startMs={40}>
             {events.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}
-          </div>
+          </LandingStagger>
         )}
       </PageSection>
 
       <PageSection>
-        <div className="mx-auto max-w-xl rounded-2xl border border-brand-line bg-brand-light p-8 text-center sm:p-10">
+        <LandingReveal className="mx-auto max-w-xl rounded-2xl border border-brand-line bg-brand-light p-8 text-center sm:p-10">
           <h2 className="font-display text-2xl font-bold text-brand-gray">{subscribe.title}</h2>
           <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">
             {subscribe.description}
@@ -48,7 +51,7 @@ export function EventosPageView({ events }: EventosPageViewProps) {
               {subscribe.ctaLabel}
             </ButtonLink>
           </div>
-        </div>
+        </LandingReveal>
       </PageSection>
 
       <PageCta />

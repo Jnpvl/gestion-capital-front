@@ -1,3 +1,4 @@
+import { LandingReveal } from "@/presentation/components/home/landing-reveal";
 import { ButtonLink } from "@/presentation/components/ui/button-link";
 import { CtaSection } from "@/presentation/components/home/cta-section";
 
@@ -22,7 +23,7 @@ export function PageCta({
 
   return (
     <section className="bg-brand-blue py-16 sm:py-20">
-      <div className="mx-auto max-w-2xl px-4 text-center">
+      <LandingReveal className="mx-auto max-w-2xl px-4 text-center">
         <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
           {title}
         </h2>
@@ -36,7 +37,7 @@ export function PageCta({
             </ButtonLink>
           </div>
         )}
-      </div>
+      </LandingReveal>
     </section>
   );
 }

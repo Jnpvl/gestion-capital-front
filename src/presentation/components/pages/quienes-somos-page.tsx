@@ -1,3 +1,4 @@
+import { LandingReveal, LandingStagger } from "@/presentation/components/home/landing-reveal";
 import { PageCta } from "@/presentation/components/pages/page-cta";
 import { PageHero } from "@/presentation/components/pages/page-hero";
 import { PageSection } from "@/presentation/components/pages/page-section";
@@ -11,7 +12,7 @@ export function QuienesSomosPageView() {
       <PageHero label={hero.label} title={hero.title} description={hero.description} />
 
       <PageSection>
-        <div className="mx-auto max-w-3xl">
+        <LandingReveal className="mx-auto max-w-3xl">
           <h2 className="font-display text-2xl font-bold text-brand-gray sm:text-3xl">
             {whoWeAre.title}
           </h2>
@@ -22,47 +23,47 @@ export function QuienesSomosPageView() {
               </p>
             ))}
           </div>
-        </div>
+        </LandingReveal>
       </PageSection>
 
       <PageSection variant="light">
-        <div className="grid gap-8 md:grid-cols-2">
-          <article className="rounded-xl border border-brand-line bg-white p-8">
+        <LandingStagger className="grid gap-8 md:grid-cols-2" stepMs={100}>
+          <article className="h-full rounded-xl border border-brand-line bg-white p-8">
             <h2 className="font-display text-xl font-bold text-brand-blue">{mission.title}</h2>
             <p className="mt-4 text-sm leading-relaxed text-brand-muted sm:text-base">
               {mission.description}
             </p>
           </article>
-          <article className="rounded-xl border border-brand-line bg-white p-8">
+          <article className="h-full rounded-xl border border-brand-line bg-white p-8">
             <h2 className="font-display text-xl font-bold text-brand-blue">{vision.title}</h2>
             <p className="mt-4 text-sm leading-relaxed text-brand-muted sm:text-base">
               {vision.description}
             </p>
           </article>
-        </div>
+        </LandingStagger>
       </PageSection>
 
       <PageSection>
-        <div className="mx-auto max-w-2xl text-center">
+        <LandingReveal className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-2xl font-bold text-brand-gray sm:text-3xl">
             Nuestros valores
           </h2>
-        </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        </LandingReveal>
+        <LandingStagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" stepMs={90} startMs={60}>
           {values.map((value) => (
             <article
               key={value.title}
-              className="rounded-xl border border-brand-line p-6 transition-colors hover:border-brand-blue/30"
+              className="h-full rounded-xl border border-brand-line p-6 transition-colors hover:border-brand-blue/30"
             >
               <h3 className="font-display text-lg font-bold text-brand-gray">{value.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-brand-muted">{value.description}</p>
             </article>
           ))}
-        </div>
+        </LandingStagger>
       </PageSection>
 
       <PageSection variant="light">
-        <div className="mx-auto max-w-3xl">
+        <LandingReveal className="mx-auto max-w-3xl">
           <h2 className="font-display text-2xl font-bold text-brand-gray sm:text-3xl">
             {story.title}
           </h2>
@@ -73,7 +74,7 @@ export function QuienesSomosPageView() {
               </p>
             ))}
           </div>
-        </div>
+        </LandingReveal>
       </PageSection>
 
       <PageCta />

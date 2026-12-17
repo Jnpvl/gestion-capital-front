@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { LandingReveal } from "@/presentation/components/home/landing-reveal";
 import { ContactForm } from "@/presentation/components/pages/contact-form";
 import { PageHero } from "@/presentation/components/pages/page-hero";
 import { PageSection } from "@/presentation/components/pages/page-section";
@@ -13,7 +14,7 @@ export function ContactoPageView() {
 
       <PageSection variant="light">
         <div className="grid gap-12 lg:grid-cols-5">
-          <div className="space-y-8 lg:col-span-2">
+          <LandingReveal className="landing-reveal-from-left space-y-8 lg:col-span-2">
             <div className="space-y-6">
               {channels.map((channel) => (
                 <article key={channel.title}>
@@ -48,9 +49,9 @@ export function ContactoPageView() {
                 ))}
               </ul>
             </div>
-          </div>
+          </LandingReveal>
 
-          <div className="lg:col-span-3">
+          <LandingReveal className="landing-reveal-from-right lg:col-span-3" delayMs={90}>
             <div className="rounded-xl border border-brand-line bg-white p-6 sm:p-8">
               <h2 className="font-display text-xl font-bold text-brand-gray">{form.title}</h2>
               <p className="mt-2 text-sm text-brand-muted">{form.description}</p>
@@ -60,7 +61,7 @@ export function ContactoPageView() {
                 </Suspense>
               </div>
             </div>
-          </div>
+          </LandingReveal>
         </div>
       </PageSection>
     </>
