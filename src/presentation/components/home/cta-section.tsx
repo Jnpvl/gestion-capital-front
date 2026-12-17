@@ -1,3 +1,4 @@
+import { LandingReveal } from "@/presentation/components/home/landing-reveal";
 import { ButtonLink } from "@/presentation/components/ui/button-link";
 import { Container } from "@/presentation/components/ui/container";
 import { homeContent, siteConfig } from "@/shared/content";
@@ -9,7 +10,7 @@ export function CtaSection() {
   return (
     <section aria-labelledby="cta-heading" className="bg-brand-blue py-20 sm:py-24">
       <Container>
-        <div className="mx-auto max-w-2xl text-center">
+        <LandingReveal className="mx-auto max-w-2xl text-center">
           <h2
             id="cta-heading"
             className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl"
@@ -27,7 +28,7 @@ export function CtaSection() {
               {cta.secondaryLabel}
             </ButtonLink>
           </div>
-        </div>
+        </LandingReveal>
       </Container>
     </section>
   );

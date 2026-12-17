@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LandingReveal, LandingStagger } from "@/presentation/components/home/landing-reveal";
 import { Container } from "@/presentation/components/ui/container";
 import { SectionLabel } from "@/presentation/components/ui/section-label";
 import { CourseCard } from "@/presentation/components/courses/course-card";
@@ -12,7 +13,7 @@ export async function FeaturedCoursesSection() {
   return (
     <section className="bg-brand-light py-20 sm:py-24">
       <Container>
-        <div className="mx-auto max-w-2xl text-center">
+        <LandingReveal className="mx-auto max-w-2xl text-center">
           <SectionLabel>Cursos</SectionLabel>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-brand-gray sm:text-4xl">
             Capacitación para tu equipo
@@ -20,22 +21,22 @@ export async function FeaturedCoursesSection() {
           <p className="mt-4 text-base leading-relaxed text-brand-muted">
             Programas diseñados para fortalecer el talento y el cumplimiento en tu organización.
           </p>
-        </div>
+        </LandingReveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <LandingStagger className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3" stepMs={90} startMs={60}>
           {courses.map((course) => (
             <CourseCard key={course.id} course={course} />
           ))}
-        </div>
+        </LandingStagger>
 
-        <div className="mt-10 text-center">
+        <LandingReveal className="mt-10 text-center" delayMs={120}>
           <Link
             href="/cursos"
             className="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:underline"
           >
             Ver todos los cursos
           </Link>
-        </div>
+        </LandingReveal>
       </Container>
     </section>
   );
