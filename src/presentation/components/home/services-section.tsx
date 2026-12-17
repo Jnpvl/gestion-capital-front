@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LandingReveal, LandingStagger } from "@/presentation/components/home/landing-reveal";
 import { Container } from "@/presentation/components/ui/container";
 import { SectionLabel } from "@/presentation/components/ui/section-label";
 import { homeContent } from "@/shared/content";
@@ -35,7 +36,7 @@ export function ServicesSection() {
   return (
     <section aria-labelledby="services-heading" className="bg-brand-light py-20 sm:py-24">
       <Container>
-        <div className="mx-auto max-w-2xl text-center">
+        <LandingReveal className="mx-auto max-w-2xl text-center">
           <SectionLabel>Servicios</SectionLabel>
           <h2
             id="services-heading"
@@ -46,28 +47,28 @@ export function ServicesSection() {
           <p className="mt-4 text-base leading-relaxed text-brand-muted sm:text-lg">
             {services.subtitle}
           </p>
-        </div>
+        </LandingReveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <LandingStagger className="mt-12 grid gap-6 md:grid-cols-3" stepMs={100} startMs={80}>
           {services.items.map((service, index) => {
             const Icon = serviceIcons[index];
             return (
               <article
                 key={service.title}
-                className="group flex flex-col rounded-xl border border-brand-line bg-white p-8 transition-colors hover:border-brand-blue/30"
+                className="group flex h-full flex-col rounded-xl border border-brand-line bg-white p-8 transition-colors hover:border-brand-blue/30"
               >
                 <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-brand-blue text-white">
                   <Icon />
                 </div>
-                <h3 className="font-display text-xl font-bold text-brand-gray">
+                <h3 className="font-display text-xl font-bold leading-snug text-brand-gray">
                   {service.title}
                 </h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-muted">
+                <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-brand-muted">
                   {service.description}
                 </p>
                 <Link
                   href={service.href}
-                  className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue transition-colors hover:text-brand-blue-light"
+                  className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-semibold text-brand-blue transition-colors hover:text-brand-blue-light"
                 >
                   Conocer más
                   <svg className="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -77,7 +78,7 @@ export function ServicesSection() {
               </article>
             );
           })}
-        </div>
+        </LandingStagger>
       </Container>
     </section>
   );

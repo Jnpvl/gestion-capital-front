@@ -1,4 +1,5 @@
 import { AboutVideo } from "@/presentation/components/home/about-video";
+import { LandingReveal } from "@/presentation/components/home/landing-reveal";
 import { Container } from "@/presentation/components/ui/container";
 import { SectionLabel } from "@/presentation/components/ui/section-label";
 import { homeContent } from "@/shared/content";
@@ -10,7 +11,7 @@ export function AboutSection() {
     <section aria-labelledby="about-heading" className="bg-white py-16 sm:py-20">
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,18rem)_1fr] lg:gap-14">
-          <div className="mx-auto w-full max-w-[18rem] lg:mx-0">
+          <LandingReveal className="landing-reveal-from-left mx-auto w-full max-w-[18rem] lg:mx-0">
             <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-brand-gray">
               {video.src ? (
                 <AboutVideo src={video.src} />
@@ -20,9 +21,9 @@ export function AboutSection() {
                 </div>
               )}
             </div>
-          </div>
+          </LandingReveal>
 
-          <div className="flex flex-col gap-5">
+          <LandingReveal className="landing-reveal-from-right flex flex-col gap-5" delayMs={90}>
             <div>
               <SectionLabel>Sobre nosotros</SectionLabel>
               <h2
@@ -47,7 +48,7 @@ export function AboutSection() {
                 </p>
               ))}
             </div>
-          </div>
+          </LandingReveal>
         </div>
       </Container>
     </section>

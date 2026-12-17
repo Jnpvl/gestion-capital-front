@@ -18,12 +18,12 @@ export function EventCard({ event, className, preview = false }: EventCardProps)
   )}`;
 
   const ctaClassName =
-    "mt-6 inline-flex w-full items-center justify-center rounded-lg bg-brand-black px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-gray";
+    "inline-flex w-full items-center justify-center rounded-lg bg-brand-black px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-gray";
 
   return (
     <article
       className={cn(
-        "flex flex-col rounded-xl border border-brand-line bg-white p-8",
+        "flex h-full flex-col rounded-xl border border-brand-line bg-white p-8",
         className,
       )}
     >
@@ -33,22 +33,30 @@ export function EventCard({ event, className, preview = false }: EventCardProps)
         </span>
         <span className="text-xs text-brand-muted">{event.modality || "Modalidad"}</span>
       </div>
-      <h2 className="mt-4 font-display text-lg font-bold text-brand-gray">
+      <h2
+        className="mt-4 line-clamp-2 min-h-[3.1rem] font-display text-lg font-bold leading-snug text-brand-gray"
+        title={event.title || undefined}
+      >
         {event.title || "Título del evento"}
       </h2>
       <p className="mt-1 text-sm font-medium text-brand-gold">
         {event.dateLabel || "Fecha"}
       </p>
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-muted">
+      <p
+        className="mt-3 line-clamp-4 min-h-[5.7rem] flex-1 text-sm leading-relaxed text-brand-muted"
+        title={event.description || undefined}
+      >
         {event.description || "Descripción del evento"}
       </p>
-      {preview ? (
-        <span className={ctaClassName}>Solicitar información</span>
-      ) : (
-        <Link href={contactHref} className={ctaClassName}>
-          Solicitar información
-        </Link>
-      )}
+      <div className="mt-auto pt-6">
+        {preview ? (
+          <span className={ctaClassName}>Solicitar información</span>
+        ) : (
+          <Link href={contactHref} className={ctaClassName}>
+            Solicitar información
+          </Link>
+        )}
+      </div>
     </article>
   );
 }

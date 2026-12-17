@@ -1,3 +1,4 @@
+import { LandingReveal, LandingStagger } from "@/presentation/components/home/landing-reveal";
 import { ButtonLink } from "@/presentation/components/ui/button-link";
 import { Container } from "@/presentation/components/ui/container";
 import { nom035Content } from "@/shared/content";
@@ -37,24 +38,42 @@ export function Nom035PageView() {
         />
         <Container>
           <div className="mx-auto max-w-3xl">
-            <h1 className="font-display text-4xl font-bold tracking-tight text-brand-gray sm:text-5xl lg:text-6xl">
+            <h1
+              className="landing-hero-rise font-display text-4xl font-bold tracking-tight text-brand-gray sm:text-5xl lg:text-6xl"
+              style={{ ["--landing-hero-delay" as string]: "40ms" }}
+            >
               {hero.title}
             </h1>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-brand-blue sm:text-base">
+            <p
+              className="landing-hero-rise mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-brand-blue sm:text-base"
+              style={{ ["--landing-hero-delay" as string]: "120ms" }}
+            >
               {hero.subtitle}
             </p>
-            <p className="mt-8 font-display text-2xl font-bold leading-snug text-brand-gray sm:text-3xl">
+            <p
+              className="landing-hero-rise mt-8 font-display text-2xl font-bold leading-snug text-brand-gray sm:text-3xl"
+              style={{ ["--landing-hero-delay" as string]: "200ms" }}
+            >
               {hero.question}
             </p>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-brand-muted">
+            <div
+              className="landing-hero-rise mt-6 space-y-4 text-base leading-relaxed text-brand-muted"
+              style={{ ["--landing-hero-delay" as string]: "280ms" }}
+            >
               {hero.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)}>{paragraph}</p>
               ))}
             </div>
-            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
+            <p
+              className="landing-hero-rise mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold"
+              style={{ ["--landing-hero-delay" as string]: "360ms" }}
+            >
               {hero.bridge}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div
+              className="landing-hero-rise mt-8 flex flex-wrap gap-3"
+              style={{ ["--landing-hero-delay" as string]: "420ms" }}
+            >
               <ButtonLink href={cta.primaryHref} variant="secondary" size="lg">
                 {cta.primaryLabel}
               </ButtonLink>
@@ -69,14 +88,14 @@ export function Nom035PageView() {
       {/* ¿Qué es la NOM-035...? + situaciones cotidianas */}
       <section className="bg-white py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-3xl">
+          <LandingReveal className="mx-auto max-w-3xl">
             <h2 className="font-display text-2xl font-bold text-brand-gray sm:text-3xl">
               {whatIs.title}
             </h2>
             <p className="mt-6 text-base leading-relaxed text-brand-muted">{whatIs.definition}</p>
-          </div>
+          </LandingReveal>
 
-          <div className="mx-auto mt-14 max-w-4xl">
+          <LandingReveal className="mx-auto mt-14 max-w-4xl" delayMs={80}>
             <h3 className="text-center font-display text-xl font-bold text-brand-gray sm:text-2xl">
               {whatIs.riskPrompt}
             </h3>
@@ -96,7 +115,7 @@ export function Nom035PageView() {
                 {whatIs.disclaimer}
               </p>
             </div>
-          </div>
+          </LandingReveal>
         </Container>
       </section>
 
@@ -104,15 +123,15 @@ export function Nom035PageView() {
       <section className="border-y border-brand-line bg-brand-light py-16 sm:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-5">
+            <LandingReveal className="landing-reveal-from-left lg:col-span-5">
               <h2 className="font-display text-2xl font-bold text-brand-gray sm:text-3xl">
                 {origin.title}
               </h2>
               <p className="mt-5 text-base leading-relaxed text-brand-muted">{origin.description}</p>
               <p className="mt-4 text-sm leading-relaxed text-brand-muted">{origin.antecedent}</p>
-            </div>
+            </LandingReveal>
 
-            <div className="lg:col-span-7">
+            <LandingReveal className="landing-reveal-from-right lg:col-span-7" delayMs={80}>
               <div className="relative grid gap-6 sm:grid-cols-2">
                 <div
                   className="pointer-events-none absolute top-8 right-6 left-6 hidden h-px bg-brand-line sm:block"
@@ -136,7 +155,7 @@ export function Nom035PageView() {
                 ))}
               </div>
               <p className="mt-6 text-sm font-semibold text-brand-blue">{origin.footnote}</p>
-            </div>
+            </LandingReveal>
           </div>
         </Container>
       </section>
@@ -144,18 +163,18 @@ export function Nom035PageView() {
       {/* ¿Tu empresa está obligada a cumplirla? */}
       <section className="bg-brand-blue py-16 text-white sm:py-20">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
+          <LandingReveal className="mx-auto max-w-3xl text-center">
             <h2 className="font-display text-2xl font-bold sm:text-3xl">{obligationsBySize.title}</h2>
             <p className="mt-4 text-base leading-relaxed text-white/80 sm:text-lg">
               {obligationsBySize.answer}
             </p>
-          </div>
+          </LandingReveal>
 
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          <LandingStagger className="mt-12 grid gap-5 lg:grid-cols-3" stepMs={100} startMs={60}>
             {obligationsBySize.tiers.map((tier, index) => (
               <article
                 key={tier.size}
-                className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm"
+                className="h-full rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm"
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold">
                   {String(index + 1).padStart(2, "0")} · {tier.label}
@@ -170,25 +189,25 @@ export function Nom035PageView() {
                 </ul>
               </article>
             ))}
-          </div>
+          </LandingStagger>
 
-          <p className="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-white/70">
-            {obligationsBySize.note}
-          </p>
+          <LandingReveal className="mx-auto mt-10 max-w-3xl text-center" delayMs={120}>
+            <p className="text-sm leading-relaxed text-white/70">{obligationsBySize.note}</p>
+          </LandingReveal>
         </Container>
       </section>
 
       {/* ¿Qué se evalúa mediante la NOM-035? */}
       <section className="bg-white py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
+          <LandingReveal className="mx-auto max-w-3xl text-center">
             <h2 className="font-display text-2xl font-bold text-brand-gray sm:text-3xl">
               {guides.title}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-brand-muted">{guides.description}</p>
-          </div>
+          </LandingReveal>
 
-          <div className="mt-12 divide-y divide-brand-line border-y border-brand-line">
+          <LandingReveal className="mt-12 divide-y divide-brand-line border-y border-brand-line" delayMs={80}>
             {guides.items.map((guide) => (
               <article
                 key={guide.name}
@@ -203,23 +222,23 @@ export function Nom035PageView() {
                 </p>
               </article>
             ))}
-          </div>
+          </LandingReveal>
         </Container>
       </section>
 
       {/* Conoce los niveles de riesgo */}
       <section className="bg-brand-light py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
+          <LandingReveal className="mx-auto max-w-3xl text-center">
             <h2 className="font-display text-2xl font-bold text-brand-gray sm:text-3xl">
               {riskLevels.title}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-brand-muted">
               {riskLevels.description}
             </p>
-          </div>
+          </LandingReveal>
 
-          <div className="mt-10 overflow-hidden rounded-2xl border border-brand-line bg-white">
+          <LandingReveal className="mt-10 overflow-hidden rounded-2xl border border-brand-line bg-white" delayMs={80}>
             <div className="grid sm:grid-cols-5">
               {riskLevels.levels.map((level, index) => (
                 <article
@@ -234,11 +253,11 @@ export function Nom035PageView() {
                 </article>
               ))}
             </div>
-          </div>
+          </LandingReveal>
 
-          <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-brand-muted">
-            {riskLevels.note}
-          </p>
+          <LandingReveal className="mx-auto mt-8 max-w-3xl text-center" delayMs={100}>
+            <p className="text-sm leading-relaxed text-brand-muted">{riskLevels.note}</p>
+          </LandingReveal>
         </Container>
       </section>
 
@@ -246,14 +265,14 @@ export function Nom035PageView() {
       <section className="bg-white py-16 sm:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+            <LandingReveal className="landing-reveal-from-left lg:col-span-4">
               <h2 className="font-display text-2xl font-bold text-brand-gray sm:text-3xl">
                 {compliance.title}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-brand-muted">{compliance.intro}</p>
-            </div>
+            </LandingReveal>
 
-            <div className="lg:col-span-8">
+            <LandingReveal className="landing-reveal-from-right lg:col-span-8" delayMs={80}>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {compliance.companyItems.map((item) => (
                   <li key={item} className="flex gap-3 text-sm leading-relaxed text-brand-gray">
@@ -267,7 +286,7 @@ export function Nom035PageView() {
               <p className="mt-8 border-l-2 border-brand-gold pl-5 text-sm leading-relaxed text-brand-muted">
                 {compliance.workersNote}
               </p>
-            </div>
+            </LandingReveal>
           </div>
         </Container>
       </section>
@@ -275,7 +294,7 @@ export function Nom035PageView() {
       {/* Soluciones Gestiona */}
       <section className="bg-brand-light py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
+          <LandingReveal className="mx-auto max-w-3xl text-center">
             <h2 className="font-display text-2xl font-bold text-brand-gray sm:text-3xl">
               {solutions.title}
             </h2>
@@ -284,17 +303,17 @@ export function Nom035PageView() {
               <p>{solutions.description}</p>
               <p>{solutions.descriptionExtra}</p>
             </div>
-          </div>
+          </LandingReveal>
 
-          <h3 className="mt-14 text-center font-display text-xl font-bold text-brand-gray">
-            {solutions.optionsTitle}
-          </h3>
+          <LandingReveal className="mt-14 text-center" delayMs={60}>
+            <h3 className="font-display text-xl font-bold text-brand-gray">{solutions.optionsTitle}</h3>
+          </LandingReveal>
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <LandingStagger className="mt-8 grid gap-6 lg:grid-cols-2" stepMs={110} startMs={40}>
             {solutions.options.map((option, index) => (
               <article
                 key={option.key}
-                className={`flex flex-col rounded-2xl border bg-white p-7 sm:p-8 ${
+                className={`flex h-full flex-col rounded-2xl border bg-white p-7 sm:p-8 ${
                   index === 0
                     ? "border-brand-blue/30 shadow-[0_12px_40px_-24px_rgba(46,49,146,0.45)]"
                     : "border-brand-line"
@@ -340,14 +359,14 @@ export function Nom035PageView() {
                 </div>
               </article>
             ))}
-          </div>
+          </LandingStagger>
         </Container>
       </section>
 
       {/* ¿Por qué elegir entre una u otra? */}
       <section className="bg-white py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-3xl">
+          <LandingReveal className="mx-auto max-w-3xl">
             <h2 className="text-center font-display text-2xl font-bold text-brand-gray sm:text-3xl">
               {comparison.title}
             </h2>
@@ -369,7 +388,7 @@ export function Nom035PageView() {
             <p className="mt-6 text-center text-sm leading-relaxed text-brand-muted">
               {comparison.note}
             </p>
-          </div>
+          </LandingReveal>
         </Container>
       </section>
 
@@ -377,7 +396,7 @@ export function Nom035PageView() {
       <section className="border-y border-brand-line bg-brand-light py-16 sm:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-5">
+            <LandingReveal className="landing-reveal-from-left lg:col-span-5">
               <h2 className="font-display text-2xl font-bold text-brand-gray sm:text-3xl">
                 {benefits.title}
               </h2>
@@ -385,21 +404,23 @@ export function Nom035PageView() {
                 {benefits.description}
               </p>
               <p className="mt-6 text-sm leading-relaxed text-brand-muted">{benefits.closing}</p>
-            </div>
+            </LandingReveal>
 
-            <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              {benefits.items.map((item, index) => (
-                <li
-                  key={item}
-                  className="flex gap-3 text-sm leading-relaxed text-brand-gray sm:text-base"
-                >
-                  <span className="font-display text-sm font-bold text-brand-blue">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <LandingReveal className="landing-reveal-from-right lg:col-span-7" delayMs={80}>
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {benefits.items.map((item, index) => (
+                  <li
+                    key={item}
+                    className="flex gap-3 text-sm leading-relaxed text-brand-gray sm:text-base"
+                  >
+                    <span className="font-display text-sm font-bold text-brand-blue">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </LandingReveal>
           </div>
         </Container>
       </section>
@@ -407,7 +428,7 @@ export function Nom035PageView() {
       {/* CTA final */}
       <section className="bg-brand-blue py-16 sm:py-20">
         <Container>
-          <div className="mx-auto max-w-2xl text-center">
+          <LandingReveal className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               {cta.title}
             </h2>
@@ -426,14 +447,14 @@ export function Nom035PageView() {
               <p className="font-display text-lg font-bold text-white">{brand.name}</p>
               <p className="mt-1 text-sm text-white/70">{brand.tagline}</p>
             </div>
-          </div>
+          </LandingReveal>
         </Container>
       </section>
 
       {/* Referencia normativa */}
       <section className="bg-white py-12">
         <Container>
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left">
+          <LandingReveal className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold">
                 {normative.label}
@@ -443,7 +464,7 @@ export function Nom035PageView() {
             <ButtonLink href={normative.href} variant="outline" size="sm" external>
               {normative.linkLabel}
             </ButtonLink>
-          </div>
+          </LandingReveal>
         </Container>
       </section>
     </>

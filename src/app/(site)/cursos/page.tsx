@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LandingReveal, LandingStagger } from "@/presentation/components/home/landing-reveal";
 import { Container } from "@/presentation/components/ui/container";
 import { SectionLabel } from "@/presentation/components/ui/section-label";
 import { CourseCard } from "@/presentation/components/courses/course-card";
@@ -17,13 +18,24 @@ export default async function CursosPage() {
 
   return (
     <>
-      <section className="border-b border-brand-line bg-brand-light py-16 sm:py-20">
+      <section className="border-b border-brand-line bg-brand-light pt-28 pb-16 sm:pb-20 lg:pt-32">
         <Container>
-          <SectionLabel>Capacitación</SectionLabel>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight text-brand-gray sm:text-5xl">
+          <div
+            className="landing-hero-rise"
+            style={{ ["--landing-hero-delay" as string]: "40ms" }}
+          >
+            <SectionLabel>Capacitación</SectionLabel>
+          </div>
+          <h1
+            className="landing-hero-rise mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight text-brand-gray sm:text-5xl"
+            style={{ ["--landing-hero-delay" as string]: "120ms" }}
+          >
             Cursos para fortalecer tu organización
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-muted">
+          <p
+            className="landing-hero-rise mt-4 max-w-2xl text-base leading-relaxed text-brand-muted"
+            style={{ ["--landing-hero-delay" as string]: "200ms" }}
+          >
             Conoce nuestros programas de formación. Solicita información para inscribir a tu equipo.
           </p>
         </Container>
@@ -32,7 +44,7 @@ export default async function CursosPage() {
       <section className="py-16 sm:py-20">
         <Container>
           {courses.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-brand-line bg-brand-light/40 p-12 text-center">
+            <LandingReveal className="rounded-2xl border border-dashed border-brand-line bg-brand-light/40 p-12 text-center">
               <p className="text-brand-muted">Próximamente publicaremos nuestros cursos.</p>
               <Link
                 href="/contacto"
@@ -40,13 +52,13 @@ export default async function CursosPage() {
               >
                 Contáctanos para más información
               </Link>
-            </div>
+            </LandingReveal>
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <LandingStagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3" stepMs={90} startMs={40}>
               {courses.map((course) => (
                 <CourseCard key={course.id} course={course} />
               ))}
-            </div>
+            </LandingStagger>
           )}
         </Container>
       </section>

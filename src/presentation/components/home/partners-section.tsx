@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LandingReveal, LandingStagger } from "@/presentation/components/home/landing-reveal";
 import { Container } from "@/presentation/components/ui/container";
 import { homeContent } from "@/shared/content";
 
@@ -69,8 +70,12 @@ function PartnerCard({
         />
         <h3 className="font-display text-base font-bold text-brand-gray">{name}</h3>
       </div>
-      {description && (
-        <p className="mt-4 text-sm leading-relaxed text-brand-muted">{description}</p>
+      {description ? (
+        <p className="mt-4 line-clamp-3 flex-1 text-sm leading-relaxed text-brand-muted" title={description}>
+          {description}
+        </p>
+      ) : (
+        <div className="mt-4 flex-1" aria-hidden="true" />
       )}
     </>
   );
@@ -118,7 +123,7 @@ export function PartnersSection() {
       className="overflow-x-hidden border-y border-brand-line bg-white py-16 sm:py-20"
     >
       <Container>
-        <div className="text-center">
+        <LandingReveal className="text-center">
           <h2
             id="partners-heading"
             className="font-display text-2xl font-bold text-brand-gold sm:text-3xl"
@@ -128,9 +133,9 @@ export function PartnersSection() {
           <p className="mx-auto mt-3 max-w-2xl text-sm text-brand-muted sm:text-base">
             {allies.subtitle}
           </p>
-        </div>
+        </LandingReveal>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <LandingStagger className="mt-10 grid gap-6 md:grid-cols-3" stepMs={90} startMs={60}>
           {allies.items.map((partner) => (
             <PartnerCard
               key={partner.name}
@@ -141,16 +146,16 @@ export function PartnersSection() {
               brandColor={partner.brandColor}
             />
           ))}
-        </div>
+        </LandingStagger>
 
-        <div className="mt-16 text-center">
+        <LandingReveal className="mt-16 text-center" delayMs={80}>
           <h3 className="font-display text-xl font-bold text-brand-gray sm:text-2xl">
             {clients.title}
           </h3>
           <p className="mx-auto mt-3 max-w-xl text-sm text-brand-muted sm:text-base">
             {clients.subtitle}
           </p>
-        </div>
+        </LandingReveal>
       </Container>
 
       <div className="relative mt-10 overflow-hidden motion-reduce:hidden">

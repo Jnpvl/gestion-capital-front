@@ -1,3 +1,4 @@
+import { LandingReveal, LandingStagger } from "@/presentation/components/home/landing-reveal";
 import { PageCta } from "@/presentation/components/pages/page-cta";
 import { PageHero } from "@/presentation/components/pages/page-hero";
 import { PageSection } from "@/presentation/components/pages/page-section";
@@ -17,7 +18,7 @@ export function ServiciosPageView() {
               key={category.title}
               className="grid gap-8 lg:grid-cols-2 lg:gap-12"
             >
-              <div className={index % 2 === 1 ? "lg:order-2" : ""}>
+              <LandingReveal className={index % 2 === 1 ? "lg:order-2" : ""}>
                 <span className="text-sm font-semibold text-brand-gold">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -27,11 +28,14 @@ export function ServiciosPageView() {
                 <p className="mt-4 text-base leading-relaxed text-brand-muted">
                   {category.description}
                 </p>
-              </div>
+              </LandingReveal>
+
               <ul className={`space-y-3 ${index % 2 === 1 ? "lg:order-1" : ""}`}>
-                {category.items.map((item) => (
-                  <li
+                {category.items.map((item, itemIndex) => (
+                  <LandingReveal
                     key={item}
+                    as="li"
+                    delayMs={itemIndex * 70}
                     className="flex items-start gap-3 rounded-lg border border-brand-line bg-white px-4 py-3 text-sm text-brand-gray"
                   >
                     <span
@@ -39,7 +43,7 @@ export function ServiciosPageView() {
                       aria-hidden="true"
                     />
                     {item}
-                  </li>
+                  </LandingReveal>
                 ))}
               </ul>
             </article>
@@ -48,16 +52,16 @@ export function ServiciosPageView() {
       </PageSection>
 
       <PageSection>
-        <div className="mx-auto max-w-2xl text-center">
+        <LandingReveal className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-2xl font-bold text-brand-gray sm:text-3xl">
             {process.title}
           </h2>
-        </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        </LandingReveal>
+        <LandingStagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" stepMs={90} startMs={60}>
           {process.steps.map((step) => (
             <article
               key={step.step}
-              className="relative rounded-xl border border-brand-line p-6"
+              className="relative h-full rounded-xl border border-brand-line p-6"
             >
               <span className="font-display text-3xl font-bold text-brand-blue/20">
                 {step.step}
@@ -70,7 +74,7 @@ export function ServiciosPageView() {
               </p>
             </article>
           ))}
-        </div>
+        </LandingStagger>
       </PageSection>
 
       <PageCta />
