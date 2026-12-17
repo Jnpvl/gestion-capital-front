@@ -35,15 +35,17 @@ export function CourseCard({ course }: CourseCardProps) {
             {modality}
           </span>
         )}
-        <h3 className="mt-2 font-display text-lg font-bold text-brand-gray group-hover:text-brand-blue">
+        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-brand-gray group-hover:text-brand-blue">
           {course.title}
         </h3>
         {course.shortDescription && (
-          <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-brand-muted">
+          <p className="mt-2 text-sm leading-relaxed text-brand-muted">
             {course.shortDescription}
           </p>
         )}
-        <span className="mt-4 text-sm font-semibold text-brand-black group-hover:text-brand-gray">Ver curso →</span>
+        <span className="mt-auto pt-4 text-sm font-semibold text-brand-black group-hover:text-brand-gray">
+          Ver curso →
+        </span>
       </div>
     </Link>
   );
