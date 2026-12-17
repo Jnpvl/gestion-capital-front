@@ -18,7 +18,7 @@ export default async function CursosPage() {
 
   return (
     <>
-      <section className="border-b border-brand-line bg-brand-light py-16 sm:py-20">
+      <section className="border-b border-brand-line bg-brand-light pt-28 pb-16 sm:pb-20 lg:pt-32">
         <Container>
           <div
             className="landing-hero-rise"
