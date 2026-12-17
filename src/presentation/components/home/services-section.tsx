@@ -60,15 +60,15 @@ export function ServicesSection() {
                 <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-lg bg-brand-blue text-white">
                   <Icon />
                 </div>
-                <h3 className="font-display text-xl font-bold text-brand-gray">
+                <h3 className="font-display text-xl font-bold leading-snug text-brand-gray">
                   {service.title}
                 </h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-muted">
+                <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-brand-muted">
                   {service.description}
                 </p>
                 <Link
                   href={service.href}
-                  className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-brand-blue transition-colors hover:text-brand-blue-light"
+                  className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-semibold text-brand-blue transition-colors hover:text-brand-blue-light"
                 >
                   Conocer más
                   <svg className="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

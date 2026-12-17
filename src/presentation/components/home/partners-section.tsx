@@ -70,8 +70,12 @@ function PartnerCard({
         />
         <h3 className="font-display text-base font-bold text-brand-gray">{name}</h3>
       </div>
-      {description && (
-        <p className="mt-4 text-sm leading-relaxed text-brand-muted">{description}</p>
+      {description ? (
+        <p className="mt-4 line-clamp-3 flex-1 text-sm leading-relaxed text-brand-muted" title={description}>
+          {description}
+        </p>
+      ) : (
+        <div className="mt-4 flex-1" aria-hidden="true" />
       )}
     </>
   );

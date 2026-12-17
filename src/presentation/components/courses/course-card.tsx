@@ -18,9 +18,9 @@ export function CourseCard({ course }: CourseCardProps) {
   return (
     <Link
       href={`/cursos/${course.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-brand-line bg-white transition-colors hover:border-brand-blue/30"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-brand-line bg-white transition-colors hover:border-brand-blue/30"
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-brand-light">
+      <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-brand-light">
         <Image
           src={resolveAssetUrl(course.coverImage) || DEFAULT_COVER_IMAGE}
           alt={course.title}
@@ -29,19 +29,31 @@ export function CourseCard({ course }: CourseCardProps) {
           sizes="(max-width: 768px) 100vw, 33vw"
         />
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        {modality && (
+      <div className="flex min-h-0 flex-1 flex-col p-5">
+        {modality ? (
           <span className="text-xs font-semibold uppercase tracking-wide text-brand-blue">
             {modality}
           </span>
+        ) : (
+          <span className="invisible text-xs font-semibold uppercase tracking-wide" aria-hidden="true">
+            —
+          </span>
         )}
-        <h3 className="mt-2 font-display text-lg font-bold leading-snug text-brand-gray group-hover:text-brand-blue">
+        <h3
+          className="mt-2 line-clamp-2 min-h-[3.1rem] font-display text-lg font-bold leading-snug text-brand-gray group-hover:text-brand-blue"
+          title={course.title}
+        >
           {course.title}
         </h3>
-        {course.shortDescription && (
-          <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+        {course.shortDescription ? (
+          <p
+            className="mt-2 line-clamp-3 min-h-[4.25rem] text-sm leading-relaxed text-brand-muted"
+            title={course.shortDescription}
+          >
             {course.shortDescription}
           </p>
+        ) : (
+          <div className="mt-2 min-h-[4.25rem]" aria-hidden="true" />
         )}
         <span className="mt-auto pt-4 text-sm font-semibold text-brand-black group-hover:text-brand-gray">
           Ver curso →
