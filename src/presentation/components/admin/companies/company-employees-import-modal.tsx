@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { CompanyEmployeeImportResult } from "@/core/domain/companies/types";
+import type {
+  CompanyEmployeeImportResult,
+  CompanyEmployeeImportRowResult,
+} from "@/core/domain/companies/types";
 import {
   downloadCompanyEmployeesTemplate,
   importCompanyEmployees,
@@ -24,6 +27,18 @@ const STATUS_LABEL = {
   linked: { text: "Vinculado", className: "bg-blue-50 text-blue-700" },
   error: { text: "Error", className: "bg-red-50 text-red-700" },
 } as const;
+
+/** Errors first so they are visible without scrolling; then by Excel row. */
+function sortImportRowsForDisplay(
+  rows: CompanyEmployeeImportRowResult[],
+): CompanyEmployeeImportRowResult[] {
+  return [...rows].sort((a, b) => {
+    const aError = a.status === "error" ? 0 : 1;
+    const bError = b.status === "error" ? 0 : 1;
+    if (aError !== bError) return aError - bError;
+    return a.row - b.row;
+  });
+}
 
 export function CompanyEmployeesImportModal({
   open,
@@ -261,7 +276,7 @@ export function CompanyEmployeesImportModal({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-brand-line">
-                  {result.rows.map((row) => (
+                  {sortImportRowsForDisplay(result.rows).map((row) => (
                     <tr key={row.row}>
                       <td className="px-4 py-3 text-brand-muted">{row.row}</td>
                       <td className="px-4 py-3 text-brand-gray">
