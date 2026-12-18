@@ -92,6 +92,40 @@ export function getPortalFormResults(year?: number | string) {
   return get<CompanyDashboardResponse>(`/forms/results${qs}`);
 }
 
+export async function downloadPortalMuestreoExport(
+  options: { year?: number | string; sampleOnly?: boolean } = {},
+) {
+  const token = companyAuthStorage.getToken();
+  if (!token) throw new CompanyPortalApiError("No hay sesión activa", 401);
+  const qs = new URLSearchParams();
+  if (options.year != null) qs.set("year", String(options.year));
+  if (options.sampleOnly) qs.set("sampleOnly", "true");
+  const query = qs.toString();
+  const response = await companyFetch(
+    `${env.apiUrl}/api/company/forms/results/muestreo-export${query ? `?${query}` : ""}`,
+    { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" },
+  );
+  if (!response.ok) {
+    const data = (await response.json().catch(() => null)) as ApiErrorBody | null;
+    throw new CompanyPortalApiError(
+      data?.error?.message ?? "No se pudo exportar el muestreo",
+      response.status,
+    );
+  }
+  const blob = await response.blob();
+  const disposition = response.headers.get("Content-Disposition") ?? "";
+  const match = disposition.match(/filename\*?=(?:UTF-8''|")?([^\";]+)"?/i);
+  const filename = match?.[1] ? decodeURIComponent(match[1]) : "Muestreo.xlsx";
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function getPortalCourses() {
   return get<{ companyId: string; courses: CompanyCourseSummary[] }>("/courses");
 }

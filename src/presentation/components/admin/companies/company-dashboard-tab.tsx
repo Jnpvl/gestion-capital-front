@@ -24,8 +24,11 @@ import {
   type DashboardFormCell,
   type FormKey,
 } from "@/core/domain/forms/types";
-import { getCompanyFormResults } from "@/infrastructure/http/forms-api";
-import { getPortalFormResults } from "@/infrastructure/http/company-portal-api";
+import { downloadMuestreoExport, getCompanyFormResults } from "@/infrastructure/http/forms-api";
+import {
+  downloadPortalMuestreoExport,
+  getPortalFormResults,
+} from "@/infrastructure/http/company-portal-api";
 import { showError } from "@/shared/lib/alerts";
 import {
   DEMOGRAPHIC_FILTER_ALL,
@@ -155,6 +158,7 @@ function DashboardContent({
   const [employeeSearch, setEmployeeSearch] = useState("");
   /** Solo empleados de la muestra Guía III; se enciende al cargar si hay muestreo activo. */
   const [soloMuestreo, setSoloMuestreo] = useState(false);
+  const [exportingMuestreo, setExportingMuestreo] = useState(false);
   const [refreshVersion, setRefreshVersion] = useState(0);
   const [preview, setPreview] = useState<{
     studentId: string;
@@ -344,22 +348,48 @@ function DashboardContent({
         </label>
         <CompanyDashboardDemographicFilters embedded demographics={data.demographics} employees={data.employees}
           departamento={departamento} puesto={puesto} onDepartamentoChange={setDepartamento} onPuestoChange={setPuesto} />
-        {showSoloMuestreoFilter && activeView === "general" && (
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-brand-line bg-brand-light/40 px-3 py-3">
-            <input
-              type="checkbox"
-              checked={soloMuestreo}
-              onChange={(event) => setSoloMuestreo(event.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-brand-line text-brand-blue focus:ring-brand-blue"
-            />
-            <span>
-              <span className="block text-sm font-semibold text-brand-gray">Solo muestreo</span>
-              <span className="mt-0.5 block text-xs text-brand-muted">
-                Muestra únicamente a los {guia3Sampling?.sampleN ?? sampleSelectedIds?.size ?? 0} trabajadores
-                seleccionados para Guía III ({guia3Sampling?.sampleN ?? 0} de {guia3Sampling?.populationN ?? 0}).
-              </span>
-            </span>
-          </label>
+        {activeView === "general" && (
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+            {showSoloMuestreoFilter && (
+              <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 rounded-xl border border-brand-line bg-brand-light/40 px-3 py-3">
+                <input
+                  type="checkbox"
+                  checked={soloMuestreo}
+                  onChange={(event) => setSoloMuestreo(event.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-brand-line text-brand-blue focus:ring-brand-blue"
+                />
+                <span>
+                  <span className="block text-sm font-semibold text-brand-gray">Solo muestreo</span>
+                  <span className="mt-0.5 block text-xs text-brand-muted">
+                    Muestra únicamente a los {guia3Sampling?.sampleN ?? sampleSelectedIds?.size ?? 0} trabajadores
+                    seleccionados para Guía III ({guia3Sampling?.sampleN ?? 0} de {guia3Sampling?.populationN ?? 0}).
+                  </span>
+                </span>
+              </label>
+            )}
+            <button
+              type="button"
+              disabled={exportingMuestreo}
+              onClick={async () => {
+                setExportingMuestreo(true);
+                try {
+                  const sampleOnly = showSoloMuestreoFilter && soloMuestreo;
+                  if (readOnly) {
+                    await downloadPortalMuestreoExport({ year: activeYear, sampleOnly });
+                  } else {
+                    await downloadMuestreoExport(companyId, { year: activeYear, sampleOnly });
+                  }
+                } catch (err) {
+                  showError(err instanceof Error ? err.message : "No se pudo exportar el muestreo");
+                } finally {
+                  setExportingMuestreo(false);
+                }
+              }}
+              className="shrink-0 self-start rounded-xl border border-brand-line bg-white px-4 py-2.5 text-sm font-semibold text-brand-gray transition-colors hover:border-brand-blue hover:text-brand-blue disabled:cursor-not-allowed disabled:opacity-60 sm:self-center"
+            >
+              {exportingMuestreo ? "Exportando…" : "Exportar Excel"}
+            </button>
+          </div>
         )}
         <p role="status" className="text-xs text-brand-muted">
           {activeView === "general" ? generalEmployees.length : filteredData.employees.length} de {data.employees.length} empleados
