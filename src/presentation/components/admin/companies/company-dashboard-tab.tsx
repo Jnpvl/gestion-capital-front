@@ -153,6 +153,8 @@ function DashboardContent({
   const [departamento, setDepartamento] = useState(DEMOGRAPHIC_FILTER_ALL);
   const [puesto, setPuesto] = useState(DEMOGRAPHIC_FILTER_ALL);
   const [employeeSearch, setEmployeeSearch] = useState("");
+  /** Solo empleados de la muestra Guía III; se enciende al cargar si hay muestreo activo. */
+  const [soloMuestreo, setSoloMuestreo] = useState(false);
   const [refreshVersion, setRefreshVersion] = useState(0);
   const [preview, setPreview] = useState<{
     studentId: string;
@@ -169,15 +171,18 @@ function DashboardContent({
     setData(null);
     setDepartamento(DEMOGRAPHIC_FILTER_ALL);
     setPuesto(DEMOGRAPHIC_FILTER_ALL);
+    setSoloMuestreo(false);
     (readOnly ? getPortalFormResults(year) : getCompanyFormResults(companyId, year))
       .then((result) => {
         if (cancelled) return;
         setData(result);
+        setSoloMuestreo(result.sampling?.nom035_guia3?.mode === "sample");
       })
       .catch((err) => {
         if (cancelled) return;
         showError(err instanceof Error ? err.message : "Error al cargar NOM-035");
         setData({ evaluationYear: Number(year), evaluationYears: [], assignedFormKeys: [], employees: [] });
+        setSoloMuestreo(false);
       });
     return () => {
       cancelled = true;
@@ -220,14 +225,20 @@ function DashboardContent({
   const activeView = tabs.some((tab) => tab.id === view) ? view : (tabs[0]?.id ?? "general");
   const guia3Sampling = data.sampling?.nom035_guia3 ?? null;
   const samplingBadge = samplingBadgeLabel(guia3Sampling);
+  const sampleSelectedIds =
+    guia3Sampling?.mode === "sample" ? new Set(guia3Sampling.selectedStudentIds) : null;
+  const showSoloMuestreoFilter = sampleSelectedIds != null;
   const filteredData = applyDemographicFilters(data, departamento, puesto, employeeSearch);
-  const generalEmployees = filteredData.employees;
+  const generalEmployees =
+    soloMuestreo && sampleSelectedIds
+      ? filteredData.employees.filter((employee) => sampleSelectedIds.has(employee.studentId))
+      : filteredData.employees;
   const guia3ChartData =
-    guia3Sampling?.mode === "sample"
+    sampleSelectedIds
       ? {
           ...filteredData,
           employees: filteredData.employees.filter((employee) =>
-            guia3Sampling.selectedStudentIds.includes(employee.studentId),
+            sampleSelectedIds.has(employee.studentId),
           ),
         }
       : filteredData;
@@ -310,9 +321,20 @@ function DashboardContent({
               Departamento y puesto corresponden a la Guía V de {activeYear}.
             </p>
           </div>
-          {(employeeSearch || departamento || puesto) && <button type="button"
-            onClick={() => { setEmployeeSearch(""); setDepartamento(DEMOGRAPHIC_FILTER_ALL); setPuesto(DEMOGRAPHIC_FILTER_ALL); }}
-            className="text-sm font-semibold text-brand-blue hover:underline">Limpiar filtros</button>}
+          {(employeeSearch || departamento || puesto || (showSoloMuestreoFilter && !soloMuestreo)) && (
+            <button
+              type="button"
+              onClick={() => {
+                setEmployeeSearch("");
+                setDepartamento(DEMOGRAPHIC_FILTER_ALL);
+                setPuesto(DEMOGRAPHIC_FILTER_ALL);
+                if (showSoloMuestreoFilter) setSoloMuestreo(true);
+              }}
+              className="text-sm font-semibold text-brand-blue hover:underline"
+            >
+              Limpiar filtros
+            </button>
+          )}
         </div>
         <label className="block">
           <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-brand-muted">Buscar empleado</span>
@@ -322,7 +344,27 @@ function DashboardContent({
         </label>
         <CompanyDashboardDemographicFilters embedded demographics={data.demographics} employees={data.employees}
           departamento={departamento} puesto={puesto} onDepartamentoChange={setDepartamento} onPuestoChange={setPuesto} />
-        <p role="status" className="text-xs text-brand-muted">{generalEmployees.length} de {data.employees.length} empleados · {activeYear}</p>
+        {showSoloMuestreoFilter && activeView === "general" && (
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-brand-line bg-brand-light/40 px-3 py-3">
+            <input
+              type="checkbox"
+              checked={soloMuestreo}
+              onChange={(event) => setSoloMuestreo(event.target.checked)}
+              className="mt-0.5 h-4 w-4 rounded border-brand-line text-brand-blue focus:ring-brand-blue"
+            />
+            <span>
+              <span className="block text-sm font-semibold text-brand-gray">Solo muestreo</span>
+              <span className="mt-0.5 block text-xs text-brand-muted">
+                Muestra únicamente a los {guia3Sampling?.sampleN ?? sampleSelectedIds?.size ?? 0} trabajadores
+                seleccionados para Guía III ({guia3Sampling?.sampleN ?? 0} de {guia3Sampling?.populationN ?? 0}).
+              </span>
+            </span>
+          </label>
+        )}
+        <p role="status" className="text-xs text-brand-muted">
+          {activeView === "general" ? generalEmployees.length : filteredData.employees.length} de {data.employees.length} empleados
+          {activeView === "general" && soloMuestreo && showSoloMuestreoFilter ? " · solo muestra" : ""} · {activeYear}
+        </p>
       </div>
     )}
     {!hasEvaluationYears && activeView !== "forms" && (
@@ -387,7 +429,11 @@ function DashboardContent({
       </div>
       {generalEmployees.length === 0 ? (
         <div className="px-6 py-12 text-center text-sm text-brand-muted">
-          {data.employees.length ? "No hay empleados que coincidan con la búsqueda y los filtros." : "Esta empresa aún no tiene empleados."}
+          {data.employees.length
+            ? soloMuestreo && showSoloMuestreoFilter
+              ? "No hay empleados de la muestra que coincidan con la búsqueda y los filtros. Desactiva «Solo muestreo» para ver a todos."
+              : "No hay empleados que coincidan con la búsqueda y los filtros."
+            : "Esta empresa aún no tiene empleados."}
         </div>
       ) : (
         <div className="min-w-0">
